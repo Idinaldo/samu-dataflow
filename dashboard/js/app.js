@@ -35,15 +35,17 @@ const ALERTAS = {
 const REGRAS = { R01: "Registro de teste", R02: "Duplicata exata", R03: "Data ou hora inválida" };
 
 const CORES = {
-  tinta: "#0F1B2D",
-  tintaSuave: "#4A5568",
-  linha: "#E6EBF3",
-  pulso: "#E8173F",
-  pulsoVivo: "#FF2D55",
-  suspeita: "#F59E0B",
-  ok: "#10B981",
-  monitorTexto: "#9FB3D9",
-  monitorGrade: "rgba(34, 211, 238, 0.12)"
+  tinta: "#151A21",
+  tintaSuave: "#5E6673",
+  linha: "#EEF0F2",
+  pulso: "#D64559",
+  pulsoVivo: "#E8596C",
+  suspeita: "#C08A3E",
+  ok: "#2F7D5C",
+  neutroForte: "#3A4350",
+  neutroClaro: "#C3C9D1",
+  monitorTexto: "#7D8591",
+  monitorGrade: "rgba(255, 255, 255, 0.05)"
 };
 
 // Mistura duas cores hex; t de 0 a 1
@@ -196,7 +198,7 @@ function limparGraficos() {
 function barrasHorizontais(id, rotulos, valores, cores) {
   return novoGrafico(id, {
     type: "bar",
-    data: { labels: rotulos, datasets: [{ data: valores, backgroundColor: cores, borderRadius: 6, barThickness: "flex", maxBarThickness: 22 }] },
+    data: { labels: rotulos, datasets: [{ data: valores, backgroundColor: cores, borderRadius: 4, barThickness: "flex", maxBarThickness: 18 }] },
     options: {
       indexAxis: "y",
       maintainAspectRatio: false,
@@ -261,21 +263,21 @@ function renderGeral() {
       datasets: [{
         data: dias.map((d) => porDia.get(d) || 0),
         borderColor: CORES.pulsoVivo,
-        borderWidth: 2.2,
+        borderWidth: 1.8,
         pointRadius: dias.length > 40 ? 0 : 3,
         pointBackgroundColor: CORES.pulsoVivo,
         pointHoverRadius: 6,
-        pointHoverBackgroundColor: "#fff",
+        pointHoverBackgroundColor: "#12161C",
         pointHoverBorderColor: CORES.pulsoVivo,
-        pointHoverBorderWidth: 3,
+        pointHoverBorderWidth: 2,
         tension: 0,
         fill: true,
         backgroundColor(ctx) {
           const area = ctx.chart.chartArea;
-          if (!area) return "rgba(255, 45, 85, 0.15)";
+          if (!area) return "rgba(232, 89, 108, 0.10)";
           const g = ctx.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-          g.addColorStop(0, "rgba(255, 45, 85, 0.45)");
-          g.addColorStop(1, "rgba(255, 45, 85, 0)");
+          g.addColorStop(0, "rgba(232, 89, 108, 0.22)");
+          g.addColorStop(1, "rgba(232, 89, 108, 0)");
           return g;
         }
       }]
@@ -314,13 +316,13 @@ function renderGeral() {
   mensagemVazia("grafico-alertas", alertas.length ? "" : "Nenhum alerta de qualidade nesta fonte.");
 
   const bairros = contar(ocs.filter((o) => o.municipio === "RECIFE"), (o) => o.bairro).slice(0, 10);
-  barrasHorizontais("grafico-bairros", bairros.map(([b]) => nomeBonito(b)), bairros.map(([, n]) => n), degrade(bairros.length, "#1E40AF", "#22D3EE"));
+  barrasHorizontais("grafico-bairros", bairros.map(([b]) => nomeBonito(b)), bairros.map(([, n]) => n), degrade(bairros.length, CORES.neutroForte, CORES.neutroClaro));
   mensagemVazia("grafico-bairros", bairros.length ? "" : "Nenhuma ocorrência em Recife nesta fonte.");
 
   const tipos = contar(ocs, (o) => o.tipo).slice(0, 12);
   novoGrafico("grafico-tipos", {
     type: "bar",
-    data: { labels: tipos.map(([t]) => nomeBonito(t)), datasets: [{ data: tipos.map(([, n]) => n), backgroundColor: degrade(tipos.length, "#7C3AED", "#F472B6"), borderRadius: 6, maxBarThickness: 36 }] },
+    data: { labels: tipos.map(([t]) => nomeBonito(t)), datasets: [{ data: tipos.map(([, n]) => n), backgroundColor: degrade(tipos.length, CORES.neutroForte, CORES.neutroClaro), borderRadius: 4, maxBarThickness: 32 }] },
     options: {
       maintainAspectRatio: false,
       scales: {
@@ -353,8 +355,8 @@ function renderExecucoes() {
     data: {
       labels: rotulos,
       datasets: [
-        { label: "Carregados", data: execs.map((e) => e.totalCarregados), backgroundColor: CORES.ok, borderRadius: 4, maxBarThickness: 48, stack: "s" },
-        { label: "Rejeitados", data: execs.map((e) => e.totalRejeitados), backgroundColor: CORES.pulsoVivo, borderRadius: 4, maxBarThickness: 48, stack: "s" }
+        { label: "Carregados", data: execs.map((e) => e.totalCarregados), backgroundColor: CORES.neutroForte, borderRadius: 3, maxBarThickness: 48, stack: "s" },
+        { label: "Rejeitados", data: execs.map((e) => e.totalRejeitados), backgroundColor: CORES.pulso, borderRadius: 3, maxBarThickness: 48, stack: "s" }
       ]
     },
     options: {
