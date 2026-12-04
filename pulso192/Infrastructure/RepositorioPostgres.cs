@@ -4,7 +4,7 @@ using Pulso192.Domain;
 
 namespace Pulso192.Infrastructure;
 
-public sealed class RepositorioPostgres(IConfiguration configuration)
+public sealed class RepositorioPostgres(IConfiguration configuration) : IRepositorioOcorrencias
 {
     private const string InserirSql = """
         INSERT INTO ocorrencias (

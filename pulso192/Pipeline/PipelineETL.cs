@@ -4,9 +4,9 @@ using Pulso192.Infrastructure;
 namespace Pulso192.Pipeline;
 
 public sealed class PipelineETL(
-    FonteOracle fonte,
+    IFonteDeOcorrencias fonte,
     Transformador transformador,
-    RepositorioPostgres repositorio)
+    IRepositorioOcorrencias repositorio)
 {
     public async Task<ExecucaoETL> ExecutarAsync(CancellationToken cancellationToken)
     {

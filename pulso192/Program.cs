@@ -26,8 +26,8 @@ public class Program
 
         builder.Services.AddSingleton<ApiKeyValidator>();
         builder.Services.AddScoped<ApiKeyAuthorizationFilter>();
-        builder.Services.AddScoped<RepositorioPostgres>();
-        builder.Services.AddScoped<FonteOracle>();
+        builder.Services.AddScoped<IRepositorioOcorrencias, RepositorioPostgres>();
+        builder.Services.AddScoped<IFonteDeOcorrencias, FonteOracle>();
         builder.Services.AddScoped<Transformador>();
         builder.Services.AddScoped<PipelineETL>();
         builder.Services.AddHostedService<PostgresDatabaseInitializer>();

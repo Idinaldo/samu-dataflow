@@ -9,14 +9,23 @@ classDiagram
         +Executar(CancellationToken) Task~ExecucaoResponse~
     }
     class OcorrenciasController {
-        -RepositorioPostgres repositorio
+        -IRepositorioOcorrencias repositorio
         +Listar(filtros, CancellationToken) Task~PaginaOcorrenciasResponse~
     }
     class PipelineETL {
-        -FonteOracle fonte
+        -IFonteDeOcorrencias fonte
         -Transformador transformador
-        -RepositorioPostgres repositorio
+        -IRepositorioOcorrencias repositorio
         +ExecutarAsync(CancellationToken) Task~ExecucaoETL~
+    }
+    class IFonteDeOcorrencias {
+        <<interface>>
+        +LerOcorrenciasAsync(CancellationToken) Task~IReadOnlyList~RegistroBruto~~
+    }
+    class IRepositorioOcorrencias {
+        <<interface>>
+        +SalvarLoteAsync(IReadOnlyList~Ocorrencia~, CancellationToken) Task~LotePersistenciaResultado~
+        +ListarAsync(filtros, CancellationToken)
     }
     class FonteOracle {
         +LerOcorrenciasAsync(CancellationToken) Task~IReadOnlyList~RegistroBruto~~
@@ -43,10 +52,12 @@ classDiagram
     class ApiExceptionHandler
 
     ExecucoesController --> PipelineETL : inicia POST /execucoes
-    OcorrenciasController --> RepositorioPostgres : consulta GET /ocorrencias
-    PipelineETL --> FonteOracle : extrai
+    OcorrenciasController --> IRepositorioOcorrencias : consulta GET /ocorrencias
+    PipelineETL --> IFonteDeOcorrencias : extrai
+    IFonteDeOcorrencias <|.. FonteOracle : implementa
     PipelineETL --> Transformador : valida e transforma
-    PipelineETL --> RepositorioPostgres : grava diretamente
+    PipelineETL --> IRepositorioOcorrencias : grava
+    IRepositorioOcorrencias <|.. RepositorioPostgres : implementa
     RepositorioPostgres ..> LotePersistenciaResultado : retorna inserções e duplicatas
     FonteOracle ..> RegistroBruto : lê
     Transformador ..> Ocorrencia : produz

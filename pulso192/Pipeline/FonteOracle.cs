@@ -11,7 +11,7 @@ namespace Pulso192.Pipeline;
 
 public sealed class FonteOracle(
     IConfiguration configuration,
-    IOptions<Pulso192Options> options)
+    IOptions<Pulso192Options> options) : IFonteDeOcorrencias
 {
     private const string Consulta = """
         SELECT "OCORRÊNCIA", "DATA/HORA CRIAÇÃO", "PACIENTE", "IDADE", "SEXO",

@@ -10,7 +10,7 @@ namespace Pulso192.Controllers;
 [ApiController]
 [Route("ocorrencias")]
 [ServiceFilter(typeof(ApiKeyAuthorizationFilter))]
-public sealed class OcorrenciasController(RepositorioPostgres repositorio) : ControllerBase
+public sealed class OcorrenciasController(IRepositorioOcorrencias repositorio) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PaginaOcorrenciasResponse>(StatusCodes.Status200OK)]
