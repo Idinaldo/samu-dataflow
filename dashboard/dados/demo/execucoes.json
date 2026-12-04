@@ -1,0 +1,93 @@
+[
+ {
+  "id": "4e98df43-777f-4b33-964b-87dd4ca31882",
+  "inicio": "2026-02-01T07:00:00Z",
+  "fim": "2026-02-01T07:00:23.300000Z",
+  "status": "concluida",
+  "totalLidos": 15714,
+  "totalCarregados": 15714,
+  "totalRejeitados": 0,
+  "porRegra": {},
+  "rejeicoes": []
+ },
+ {
+  "id": "46f5432d-6d1c-4107-a7ef-14bc558622a8",
+  "inicio": "2026-03-01T07:00:00Z",
+  "fim": "2026-03-01T07:00:25.400000Z",
+  "status": "concluida",
+  "totalLidos": 15052,
+  "totalCarregados": 15052,
+  "totalRejeitados": 0,
+  "porRegra": {},
+  "rejeicoes": []
+ },
+ {
+  "id": "2066352e-c570-4c40-afbd-cf0a5f17815a",
+  "inicio": "2026-04-01T07:00:00Z",
+  "fim": "2026-04-01T07:00:26.100000Z",
+  "status": "concluida",
+  "totalLidos": 16861,
+  "totalCarregados": 16861,
+  "totalRejeitados": 0,
+  "porRegra": {},
+  "rejeicoes": []
+ },
+ {
+  "id": "44793a96-2b5c-4f62-b8af-133f2f3366d1",
+  "inicio": "2026-05-01T07:00:00Z",
+  "fim": "2026-05-01T07:00:26.100000Z",
+  "status": "concluida",
+  "totalLidos": 15584,
+  "totalCarregados": 15584,
+  "totalRejeitados": 0,
+  "porRegra": {},
+  "rejeicoes": []
+ },
+ {
+  "id": "42e0da5a-e4ba-4e43-a564-859fc944bb60",
+  "inicio": "2026-06-01T07:00:00Z",
+  "fim": "2026-06-01T07:00:25.100000Z",
+  "status": "concluida",
+  "totalLidos": 16946,
+  "totalCarregados": 16945,
+  "totalRejeitados": 1,
+  "porRegra": {
+   "R01": 1
+  },
+  "rejeicoes": [
+   {
+    "linha": 67422,
+    "regra": "R01"
+   }
+  ]
+ },
+ {
+  "id": "64450c3e-b36d-4789-bf6c-e12149007859",
+  "inicio": "2026-07-01T07:00:00Z",
+  "fim": "2026-07-01T07:00:24Z",
+  "status": "concluida",
+  "totalLidos": 16454,
+  "totalCarregados": 16453,
+  "totalRejeitados": 1,
+  "porRegra": {
+   "R02": 1
+  },
+  "rejeicoes": [
+   {
+    "linha": 86387,
+    "regra": "R02"
+   }
+  ]
+ },
+ {
+  "id": "4060ba0c-3a68-4641-a2b1-1742daceaab0",
+  "inicio": "2026-08-01T07:00:00Z",
+  "fim": "2026-08-01T07:00:25.400000Z",
+  "status": "concluida",
+  "totalLidos": 16405,
+  "totalCarregados": 16405,
+  "totalRejeitados": 0,
+  "porRegra": {},
+  "rejeicoes": []
+ }
+]

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulso 192: painel de qualidade dos dados</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-linha">
+      <a class="marca" href="./" aria-label="Pulso 192, página inicial">
+        <img src="img/tracado-192.svg" alt="" width="124" height="50">
+        <span class="marca-nome">pulso</span>
+      </a>
+
+      <div class="fonte" role="group" aria-label="Fonte dos dados">
+        <span class="fonte-rotulo">Fonte dos dados</span>
+        <button type="button" class="fonte-opcao" data-fonte="demo" aria-pressed="true">Amostra do CIE</button>
+        <button type="button" class="fonte-opcao" data-fonte="real" aria-pressed="false">Saída real da API</button>
+      </div>
+    </div>
+
+    <nav class="abas" role="tablist" aria-label="Seções do painel">
+      <button type="button" role="tab" id="aba-geral" aria-controls="painel-geral" aria-selected="true">Visão geral</button>
+      <button type="button" role="tab" id="aba-execucoes" aria-controls="painel-execucoes" aria-selected="false" tabindex="-1">Execuções do ETL</button>
+      <button type="button" role="tab" id="aba-ocorrencias" aria-controls="painel-ocorrencias" aria-selected="false" tabindex="-1">Ocorrências</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="aviso-erro" id="aviso-erro" role="alert" hidden></p>
+
+    <!-- Visão geral -->
+    <section class="painel" id="painel-geral" role="tabpanel" aria-labelledby="aba-geral">
+      <dl class="leituras" id="leituras-geral"></dl>
+
+      <figure class="ecg">
+        <figcaption>
+          <h2>Ocorrências por dia</h2>
+          <p id="ecg-legenda"></p>
+        </figcaption>
+        <div class="ecg-papel"><canvas id="grafico-dias" aria-label="Gráfico de ocorrências por dia"></canvas></div>
+      </figure>
+
+      <div class="duas-colunas">
+        <figure class="bloco">
+          <figcaption>
+            <h2>Alertas de qualidade</h2>
+            <p>Problemas que o motor encontrou e marcou sem descartar a ocorrência.</p>
+          </figcaption>
+          <div class="grafico-caixa alto"><canvas id="grafico-alertas" aria-label="Gráfico de alertas de qualidade por tipo"></canvas></div>
+          <ul class="legenda-gravidade">
+            <li><span class="ponto erro"></span>Dado errado</li>
+            <li><span class="ponto suspeita"></span>Suspeita</li>
+          </ul>
+        </figure>
+
+        <figure class="bloco">
+          <figcaption>
+            <h2>Bairros de Recife com mais chamados</h2>
+            <p>Os 10 bairros com mais ocorrências dentro da área do CIE.</p>
+          </figcaption>
+          <div class="grafico-caixa alto"><canvas id="grafico-bairros" aria-label="Gráfico dos bairros com mais ocorrências"></canvas></div>
+        </figure>
+      </div>
+
+      <figure class="bloco">
+        <figcaption>
+          <h2>Tipos de ocorrência</h2>
+          <p>Classificação clínica registrada no chamado.</p>
+        </figcaption>
+        <div class="grafico-caixa"><canvas id="grafico-tipos" aria-label="Gráfico dos tipos de ocorrência"></canvas></div>
+      </figure>
+    </section>
+
+    <!-- Execuções do ETL -->
+    <section class="painel" id="painel-execucoes" role="tabpanel" aria-labelledby="aba-execucoes" hidden>
+      <dl class="leituras" id="leituras-execucoes"></dl>
+
+      <figure class="bloco">
+        <figcaption>
+          <h2>Registros por execução</h2>
+          <p>Quanto entrou do Oracle e quanto chegou ao banco final em cada rodada do ETL.</p>
+        </figcaption>
+        <div class="grafico-caixa"><canvas id="grafico-execucoes" aria-label="Gráfico de registros por execução"></canvas></div>
+      </figure>
+
+      <figure class="bloco">
+        <figcaption>
+          <h2>Histórico de execuções</h2>
+          <p>Rejeições por regra: R01 registro de teste, R02 duplicata exata, R03 data ou hora inválida.</p>
+        </figcaption>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr>
+                <th scope="col">Início</th>
+                <th scope="col">Status</th>
+                <th scope="col">Duração</th>
+                <th scope="col" class="num">Lidos</th>
+                <th scope="col" class="num">Carregados</th>
+                <th scope="col" class="num">Rejeitados</th>
+                <th scope="col">Por regra</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-execucoes"></tbody>
+          </table>
+        </div>
+      </figure>
+    </section>
+
+    <!-- Ocorrências -->
+    <section class="painel" id="painel-ocorrencias" role="tabpanel" aria-labelledby="aba-ocorrencias" hidden>
+      <form class="filtros" id="filtros">
+        <label>Município
+          <select id="filtro-municipio"><option value="">Todos</option></select>
+        </label>
+        <label>Bairro
+          <select id="filtro-bairro"><option value="">Todos</option></select>
+        </label>
+        <label>De
+          <input type="date" id="filtro-inicio">
+        </label>
+        <label>Até
+          <input type="date" id="filtro-fim">
+        </label>
+        <label>Alerta
+          <select id="filtro-alerta"><option value="">Qualquer um</option><option value="__sem">Sem alerta</option></select>
+        </label>
+        <button type="reset" class="botao-limpar">Limpar filtros</button>
+      </form>
+
+      <p class="contagem" id="contagem" aria-live="polite"></p>
+
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th scope="col">Data e hora</th>
+              <th scope="col">Município e bairro</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Sexo</th>
+              <th scope="col" class="num">Idade</th>
+              <th scope="col">Desfecho</th>
+              <th scope="col">Alertas</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-ocorrencias"></tbody>
+        </table>
+      </div>
+
+      <nav class="paginacao" aria-label="Paginação">
+        <button type="button" id="pagina-anterior">Anterior</button>
+        <span id="pagina-atual"></span>
+        <button type="button" id="pagina-proxima">Próxima</button>
+      </nav>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p id="rodape-fonte"></p>
+    <p>Projeto 2, Segurança da Informação, CESAR School, em parceria com o CIE Recife.</p>
+  </footer>
+
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
